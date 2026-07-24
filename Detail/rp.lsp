@@ -1,0 +1,33 @@
+;RP-Creates round pipe end sections.
+;                                                      Scott E. Burke  12-9-96
+
+(DEFUN C:RP ()
+            (SETVAR "CMDECHO" 0)
+            (COMMAND "LAYER" "M" "STEEL"
+                             "C" "30" "" ""
+            )
+            (SETQ PT (GETPOINT "\nIndicate location: "))
+            (SETQ NOM (GETSTRING "\nNominal size: "))
+            (SETQ WT (GETSTRING "\nNominal weight: "))
+            (SETQ NAME (STRCAT NOM WT))
+            (SETQ CHECK (TBLSEARCH "BLOCK" NAME))
+            (DEFUN F1 ()
+                      (COMMAND "INSERT" NAME PT "" "" "") 
+            )          
+            (DEFUN F2 ()
+                      (SETQ DIA1 (GETDIST "\nValue of outside diameter: ")
+                            DIA2 (GETDIST "\nValue of inside diameter: ")
+                      )
+                      (SETQ R1 (/ DIA1 2))
+                      (SETQ R2 (/ DIA2 2))
+                      (COMMAND "CIRCLE" "0,0" R1) 
+                      (SETQ ENT1 (ENTLAST))
+                      (COMMAND "CIRCLE" "0,0" R2)
+                      (SETQ ENT2 (ENTLAST))
+                      (COMMAND "BLOCK" NAME "0,0" ENT1 ENT2 "")
+                      (COMMAND "INSERT" NAME PT "" "" "")
+            )
+            (IF (= CHECK NIL) (F2) (F1))
+            (SETVAR "LASTPOINT" PT)
+            (PRINC)
+)

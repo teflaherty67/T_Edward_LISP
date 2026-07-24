@@ -1,0 +1,6 @@
+(load "c:/AC2002/Lisp/client/trendmaker/Windstorm/whd")
+(load "c:/AC2002/Lisp/client/trendmaker/Windstorm/wl")
+(load "c:/AC2002/Lisp/client/trendmaker/Windstorm/wof")
+(load "c:/AC2002/Lisp/client/trendmaker/Windstorm/won")
+(load "c:/AC2002/Lisp/client/trendmaker/Windstorm/wsmk")
+(load "c:/AC2002/Lisp/client/trendmaker/Windstorm/wsw")

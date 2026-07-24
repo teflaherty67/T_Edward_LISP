@@ -1,0 +1,16 @@
+;WL-toggle for windstorm layer  Scott E. Burke  6-8-00 modified by Rodney Gaines 4-1-03
+
+(defun c:wl (/ lent llist lcolr)
+            (if (tblsearch "layer" "WINDSTORM")
+                (progn (setq lent  (tblobjname "layer" "WINDSTORM")
+                             llist (entget lent)
+                             lcolr (cdr (assoc 62 llist))
+                             lcolr (- 0 lcolr)
+                             llist (subst (cons 62 lcolr) (assoc 62 llist) llist) 
+                       )
+                       (entmod llist)
+                )
+                (prompt "\nWINDSTORM layer not present!!")
+            )
+            (princ)
+)

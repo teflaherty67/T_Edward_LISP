@@ -1,0 +1,6 @@
+(load "c:/ac2002/lisp/client/trendmaker/TKRbroch")
+(load "c:/ac2002/lisp/client/trendmaker/fbord")
+(load "c:/ac2002/lisp/client/trendmaker/fmat")
+(load "c:/ac2002/lisp/client/trendmaker/entity/1entity")
+(load "c:/ac2002/lisp/client/trendmaker/layer/1layer")
+(load "c:/ac2002/lisp/client/trendmaker/windstorm/1windstorm")

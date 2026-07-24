@@ -1,0 +1,15 @@
+;PLX-explode plns(Americad block) to proper layer   Scott E. Burke  4-13-00
+
+(defun c:plx (/ ent pt entl elyr)
+             (setvar "cmdecho" 0)
+             (setq ent (entsel))
+             (if (= ent nil) (progn (prompt "\nPln must be point selected!") (c:plx)))                         
+             (setq pt   (cadr ent)
+                   ent  (car ent)
+                   entl (entget ent)
+                   elyr (cdr (assoc 8 entl))
+             )
+             (command "explode" pt)
+             (command "change" "p" "" "p" "la" elyr "")
+             (princ)
+)

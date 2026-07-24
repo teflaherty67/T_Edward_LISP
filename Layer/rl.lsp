@@ -1,0 +1,16 @@
+;RL-toggle for redline layer  Scott E. Burke  6-8-00
+
+(defun c:rl (/ lent llist lcolr)
+            (if (tblsearch "layer" "redline")
+                (progn (setq lent  (tblobjname "layer" "redline")
+                             llist (entget lent)
+                             lcolr (cdr (assoc 62 llist))
+                             lcolr (- 0 lcolr)
+                             llist (subst (cons 62 lcolr) (assoc 62 llist) llist) 
+                       )
+                       (entmod llist)
+                )
+                (prompt "\nRedline layer not present!!")
+            )
+            (princ)
+)

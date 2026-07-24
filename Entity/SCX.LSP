@@ -1,0 +1,21 @@
+;SCX-scales group of entities for any angle projection.
+;Scott E. Burke  12-2-99
+
+(defun c:scx (/ ss bpt xang xscl)
+             (setvar "cmdecho" 0)
+             (setq xang (getangle "\nProjected angle: ")
+                   xang (if (< xang (/ pi 2.0)) xang (- pi xang))
+                   xscl (cos xang)
+             )
+             (prompt "\nSelect entities for scaling: ")
+             (setq ss    (ssget)
+                   bpt   (getpoint "\nBase point: ")
+             )
+             (if (tblsearch "block" "tmpblk")
+                 (command "block" "tmpblk" "y" bpt ss "")
+                 (command "block" "tmpblk" bpt ss "")
+             )
+             (command "insert" "tmpblk" bpt xscl "1" "0")
+             (command "explode" bpt)
+             (princ)
+)

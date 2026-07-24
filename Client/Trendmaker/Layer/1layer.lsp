@@ -1,0 +1,8 @@
+(load "c:/ac2002/lisp/client/trendmaker/layer/wd")
+(load "c:/ac2002/lisp/client/trendmaker/layer/ed")
+(load "c:/ac2002/lisp/client/trendmaker/layer/fd")
+(load "c:/ac2002/lisp/client/trendmaker/layer/wdp")
+(load "c:/ac2002/lisp/client/trendmaker/layer/tj")
+(load "c:/ac2002/lisp/client/trendmaker/layer/tjp")
+(load "c:/ac2002/lisp/client/trendmaker/layer/tjpx")
+(load "c:/ac2002/lisp/client/trendmaker/layer/wdpx")

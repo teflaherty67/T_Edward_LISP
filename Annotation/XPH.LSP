@@ -1,0 +1,21 @@
+;XPH - change pitch values for existing roof pitch marks on elevation drawings.
+;Scott E. Burke 12-11-00
+
+(defun c:xph (/ ss index newph entb ent entl)
+         (prompt "\nSelect pitch marks to change: ")
+         (setq ss    (ssget '((0 . "INSERT")(2 . "N12PL,N12PR")))
+               index (sslength ss)
+               newph (getstring "\nNew pitch value: ")
+         )
+         (while (> index 0)
+                (setq index (- index 1)
+                      entb  (ssname ss index)
+                      ent   (entnext entb)
+                      entl  (entget ent)
+                      entl  (subst (cons 1 newph) (assoc 1 entl) entl)
+                )
+                (entmod entl)
+                (entupd entb)
+         )
+         (princ)
+)

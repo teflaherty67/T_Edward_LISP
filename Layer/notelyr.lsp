@@ -1,0 +1,15 @@
+;NOTELYR-Sets annotation layers           Scott E. Burke 4-24-97
+
+(DEFUN NOTELYR (/ ptype player)
+               (SETQ ptype (GETVAR "MENUNAME"))
+               (SETQ player (COND ((wcmatch ptype "*PLAN") "WXNOP__A______")
+                                  ((wcmatch ptype "*ELEV") "WXNOE__A______")
+                                 ;((= pTYPE "DETL") "WXNODE_A______")
+                                  ((wcmatch ptype "*CBNT") "WXNOCA_A______")
+                                 ;((= pTYPE "SITE") "WXNOP__CSI____")
+                                 ;((= pTYPE "PRES") "WXNOP__A______")
+                            )
+               )
+               (COMMAND "LAYER" "M" player "")
+               (PRINC)
+)

@@ -1,0 +1,5 @@
+(load "c:/ac2002/lisp/detail/ws")
+(load "c:/ac2002/lisp/detail/rp")
+(load "c:/ac2002/lisp/detail/detren")
+(load "c:/ac2002/lisp/detail/membrane")
+(load "c:/ac2002/lisp/detail/smetal")

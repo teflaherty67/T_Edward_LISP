@@ -1,0 +1,21 @@
+;WDRET-returns elevation sheet to working drawing state.    Scott E. Burke 9-21-99
+
+
+(defun c:wdret (/ kwd)
+      (setvar "cmdecho" 0) 
+      (defun fwdret (/ ss)
+                    (setq ss (ssget "X" '((-4 . "<not") (2 . "el") (-4 . "not>"))))
+                    (command "erase" ss "")
+                    (command "scale" "all" "" "0,0" "10")
+                    (command "explode" "l")
+                    (command "zoom" "e")
+                    (setq ss nil)
+      )
+               (initget "Yes No")
+               (setq kwd (getkword "\nHave all blocks been redefined? Yes/<No>: "))
+               (if (= kwd "Yes") (fwdret) (progn (prompt "\nRedefine blocks and run WDRET again")
+                                                 (princ)
+                                          )
+               )
+               (princ)
+)
